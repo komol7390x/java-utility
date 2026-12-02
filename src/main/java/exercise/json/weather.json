@@ -1,0 +1,12 @@
+{
+  "city": "Toshkent",
+  "days": [
+    {"date": "2026-11-23", "min": 2, "max": 9, "rain": false},
+    {"date": "2026-11-24", "min": 4, "max": 12, "rain": true},
+    {"date": "2026-11-25", "min": 5, "max": 14, "rain": false},
+    {"date": "2026-11-26", "min": 3, "max": 8, "rain": true},
+    {"date": "2026-11-27", "min": -1, "max": 6, "rain": false},
+    {"date": "2026-11-28", "min": -3, "max": 4, "rain": true},
+    {"date": "2026-11-29", "min": 0, "max": 7, "rain": false}
+  ]
+}
