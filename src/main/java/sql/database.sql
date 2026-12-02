@@ -41,12 +41,34 @@ FROM students s
 WHERE s.city = 'Toshkent'
 ORDER BY s.last_name ASC;
 
-SELECT s.first_name,s.last_name,s.birth_date
+SELECT s.first_name, s.last_name, s.birth_date
 FROM students s
-WHERE s.birth_date>='2007-01-01'
-ORDER BY s.birth_date ASC ;
+WHERE s.birth_date >= '2007-01-01'
+ORDER BY s.birth_date ASC;
 
-SELECT s.first_name,s.last_name,s.birth_date
+SELECT s.first_name, s.last_name
 FROM students s
 WHERE s.first_name LIKE 'S%'
-ORDER BY s.first_name ASC ;
+ORDER BY s.first_name ASC;
+
+
+SELECT s.first_name, s.last_name, s.scholarship
+FROM students s
+ORDER BY s.scholarship DESC
+LIMIT 3
+;
+
+SELECT s.first_name, s.last_name
+FROM students s
+WHERE s.scholarship = 0
+   OR s.city != 'Toshkent'
+ORDER BY s.id ASC
+;
+
+UPDATE students s
+SET scholarship = s.scholarship * 1.1
+FROM groups g
+WHERE s.group_id = g.id
+  AND g.course = 1
+RETURNING s.scholarship
+;
