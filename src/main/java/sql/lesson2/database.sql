@@ -148,3 +148,11 @@ FROM grades gr
 GROUP BY g.id, g.name
 HAVING AVG(gr.score) > 81
 ;
+
+SELECT
+    *
+FROM students s
+FULL JOIN grades g
+ON s.id = g.student_id
+JOIN subjects s2 on g.subject_id = s2.id
+;
