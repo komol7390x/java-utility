@@ -44,11 +44,11 @@ VALUES (1, 5.2, 18000, 'karta', 5, '2026-11-30'),
 
 SELECT count(*)
 FROM rides;
-
+-- 2
 SELECT COUNT(*) AS safarlar,
        COUNT(*)    FILTER (WHERE rating IS NOT NULL) AS baholangan, COUNT(*) FILTER (WHERE rating IS NULL) AS baholanmagan
 FROM rides;
-
+-- 3
 SELECT COUNT(DISTINCT driver_id) AS faol_haydovchilar,
        COUNT(DISTINCT ride_date) AS kunlar
 FROM rides
@@ -58,7 +58,7 @@ SELECT ROUND(SUM(r.price))          as tushum,
        ROUND(SUM(r.distance_km), 1) as jami_km,
        ROUND(AVG(r.price))          as ortacha_narx
 FROM rides r;
-
+-- 4
 SELECT MIN(r.distance_km) as eng_qisqa,
        MAX(r.distance_km) as eng_uzoq,
        MIN(r.ride_date)   as birinchi_kun,
@@ -68,22 +68,22 @@ from rides r;
 SELECT ROUND(AVG(r.rating)::numeric, 2)              as faqat_baholanganlar,
        ROUND(AVG(COALESCE(r.rating, 0))::numeric, 2) as nolsiz_emas
 from rides r;
-
+-- 5
 select r.payment as payment, count(r.id) as safarlar, sum(r.price) as tushum
 from rides r
 group by r.payment
 order by r.payment asc;
-
-select r.ride_date, count(r.id) as safarlar, sum(r.price) as tushumlar
+-- 6
+select r.ride_date, count(r.id) as safarlar, sum(r.price) as tushum
 from rides r
 group by r.ride_date
 order by r.ride_date;
 
-select r.ride_date, sum(r.price) as tushumlar
+select r.ride_date, sum(r.price) as tushum
 from rides r
 group by r.ride_date
 order by tushumlar desc limit 1;
-
+-- 7
 select d.full_name, count(r.id) as safarlar, sum(r.price) as tushum
 from drivers d
          left join rides r on d.id = r.driver_id
@@ -91,10 +91,58 @@ group by d.id, d.full_name
 having sum(r.price) is not null
 order by tushum desc
 ;
-
+-- 8
 select d.full_name, count(r.id) as safarlar, sum(coalesce(r.price)) as tushum
 from drivers d
          left join rides r on d.id = r.driver_id
 group by d.id, d.full_name
 order by tushum desc nulls last
 ;
+-- 9
+select d.city, count(r.id) as safarlar, sum(r.price) as tushumlar, round(avg(r.distance_km), 1) as ortacha_km
+from drivers d
+         left join rides r on d.id = r.driver_id
+group by d.city
+order by d.city
+;
+
+-- 10
+SELECT d.full_name,
+       ROUND(AVG(r.rating)::numeric, 2) AS reyting
+FROM drivers d
+         LEFT JOIN rides r
+                   ON d.id = r.driver_id
+GROUP BY d.id, d.full_name
+HAVING AVG(r.rating) IS NOT NULL
+ORDER BY reyting DESC;
+
+SELECT d.full_name,
+       ROUND(AVG(r.rating)::numeric, 2) AS reyting
+FROM drivers d
+         LEFT JOIN rides r
+                   ON d.id = r.driver_id
+GROUP BY d.id, d.full_name
+HAVING AVG(r.rating) >= 4.5
+ORDER BY reyting DESC;
+
+-- 11
+select d.full_name, count(r.id) as safarlar
+from drivers d
+         left join rides r on d.id = r.driver_id
+where r.payment = 'karta'
+group by d.full_name
+having count(r.id) >= 2
+order by d.full_name
+;
+
+-- 12
+select
+    d.car,
+    COUNT(r.id) AS safarlar,
+    ROUND((SUM(r.price) / NULLIF(SUM(r.distance_km), 0))::numeric) AS km_narxi
+from drivers d
+         left join rides r
+                   on d.id = r.driver_id
+group by d.car
+having SUM(r.price) / NULLIF(SUM(r.distance_km), 0) is not null
+order by km_narxi desc ;
